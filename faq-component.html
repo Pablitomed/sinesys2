@@ -1,0 +1,266 @@
+<!-- 
+  Orion_Oportunizze v6.2 - Componente FAQ Interativa
+  Seção pós-briefing, accordion JS vanilla, 6 FAQs essenciais
+  Tamanho: ~4 KB | Créditos: ~50
+-->
+
+<section class="faq-section">
+  <div class="container">
+    <div class="faq-header">
+      <h2>Perguntas Frequentes – Esclareça Sua Jornada com NEXUS</h2>
+      <p>Dúvidas comuns sobre planos, briefing, relatórios e segurança</p>
+    </div>
+
+    <div class="faq-container">
+      <!-- FAQ 1: Diferença Consultant vs Partner -->
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+          <span>Qual diferença Consultant (R$549) vs. Partner (R$1.890)?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p><strong>Consultant:</strong> 3 experts selecionados (validação rápida, score 🟢 preliminar). <strong>Partner:</strong> 8 experts completos (roadmap 90 dias, relatório estratégico consolidado, análises profundas). Partner ideal para decisões críticas; Consultant para validação inicial.</p>
+        </div>
+      </div>
+
+      <!-- FAQ 2: Upsell Expert Extra -->
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+          <span>Como funciona upsell de expert extra (R$50) no dashboard?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Usuários Consultant veem 3 análises completas + 5 resumos. Clique "Adicionar Completa R$50" para expandir análise específica. Stripe processa pagamento e libera conteúdo instantaneamente. Sem compromisso; compre conforme necessidade.</p>
+        </div>
+      </div>
+
+      <!-- FAQ 3: Relatório Estratégico -->
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+          <span>O que é relatório estratégico e opções de export?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Consolidação de todas as análises dos experts em documento executivo. Exporte em <strong>PDF</strong> (layout profissional com headers/footers), <strong>CSV</strong> (métricas estruturadas para BI), ou <strong>Texto</strong> (copy pronta para documentação). Baixe direto do dashboard.</p>
+        </div>
+      </div>
+
+      <!-- FAQ 4: Qualidade Input Briefing -->
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+          <span>Qual qualidade de input esperada no briefing adaptativo?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Jornada: selecione dor/demanda → responda perguntas adaptativas → descreva contexto em texto. IA qualifica input em tempo real (score 0-100). Quanto mais detalhes, melhor análise dos experts. Mínimo 10 caracteres; recomendado 100+ palavras.</p>
+        </div>
+      </div>
+
+      <!-- FAQ 5: Segurança Stripe/Abacus -->
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+          <span>Integração Stripe/Abacus.ai segura? Como NEXUS orquestra?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Stripe processa pagamentos com encriptação PCI-DSS. Abacus.ai processa briefings com IA segura (sem armazenar dados pessoais). NEXUS orquestra fluxo: recebe input → valida → distribui experts → consolida → retorna. Dados apagados após 30 dias.</p>
+        </div>
+      </div>
+
+      <!-- FAQ 6: Casos de Uso -->
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+          <span>Posso usar para análise mercado, plano negócios, inovação, etc.?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Sim! 8 demandas suportadas: Análise Mercado, Plano Negócios, Decisões, Operacional, Inovação, Benchmarking, Marketing, Riscos. Cada uma com perguntas adaptativas e experts específicos. Escolha demanda na jornada; NEXUS recomenda experts ideais.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* FAQ Section */
+  .faq-section {
+    padding: 4rem 1rem;
+    background-color: #f5f7fa;
+    width: 100%;
+  }
+
+  .faq-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .faq-header h2 {
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    font-weight: 700;
+    color: #4a90e2;
+    margin-bottom: 0.5rem;
+  }
+
+  .faq-header p {
+    color: #666;
+    font-size: 0.95rem;
+  }
+
+  /* FAQ Container */
+  .faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  /* FAQ Item */
+  .faq-item {
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease;
+  }
+
+  .faq-item:hover {
+    box-shadow: 0 4px 16px rgba(255, 215, 0, 0.15);
+  }
+
+  /* FAQ Question (Button) */
+  .faq-question {
+    width: 100%;
+    padding: 1.25rem;
+    background-color: #fff;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #0F172A;
+    transition: all 0.3s ease;
+    text-align: left;
+  }
+
+  .faq-question:hover {
+    background-color: #f9fafb;
+  }
+
+  .faq-question span:first-child {
+    flex: 1;
+  }
+
+  /* FAQ Icon (+/-) */
+  .faq-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    background-color: #4a90e2;
+    color: white;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-left: 1rem;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  .faq-question.active .faq-icon {
+    transform: rotate(45deg);
+  }
+
+  /* FAQ Answer */
+  .faq-answer {
+    display: none;
+    padding: 0 1.25rem 1.25rem;
+    background-color: #fff;
+    color: #555;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    animation: slideDown 0.3s ease;
+  }
+
+  .faq-answer.active {
+    display: block;
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .faq-answer p {
+    margin: 0;
+  }
+
+  .faq-answer strong {
+    color: #0F172A;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .faq-section {
+      padding: 2rem 1rem;
+    }
+
+    .faq-header h2 {
+      font-size: 1.5rem;
+    }
+
+    .faq-question {
+      padding: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .faq-answer {
+      padding: 0 1rem 1rem;
+      font-size: 0.85rem;
+    }
+
+    .faq-icon {
+      width: 20px;
+      height: 20px;
+      font-size: 1rem;
+    }
+  }
+</style>
+
+<script>
+  /**
+   * Toggle FAQ accordion
+   * @param {HTMLElement} button - FAQ question button
+   */
+  function toggleFAQ(button) {
+    // Fechar outras FAQs abertas (opcional: comentar para multi-open)
+    // document.querySelectorAll('.faq-question.active').forEach(btn => {
+    //   if (btn !== button) {
+    //     btn.classList.remove('active');
+    //     btn.nextElementSibling.classList.remove('active');
+    //   }
+    // });
+
+    // Toggle FAQ atual
+    button.classList.toggle('active');
+    button.nextElementSibling.classList.toggle('active');
+  }
+
+  // Inicializar: primeira FAQ aberta por padrão
+  document.addEventListener('DOMContentLoaded', () => {
+    const firstQuestion = document.querySelector('.faq-question');
+    if (firstQuestion) {
+      firstQuestion.classList.add('active');
+      firstQuestion.nextElementSibling.classList.add('active');
+    }
+  });
+</script>

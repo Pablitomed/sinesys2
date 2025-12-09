@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Synesis - IA Business Experts</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0F172A;
+      color: #f5f7fa;
+      line-height: 1.6;
+    }
+
+    /* Hero Section */
+    .hero {
+      width: 100%;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0F172A 0%, #1a1f3a 50%, #2d1b4e 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      animation: fadeInHero 0.8s ease-out;
+    }
+
+    @keyframes fadeInHero {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Título Synesis */
+    .hero-title {
+      font-size: 4rem;
+      font-weight: 800;
+      color: #FFD700;
+      text-shadow: 0 4px 20px rgba(255, 215, 0, 0.3);
+      margin-bottom: 30px;
+      letter-spacing: -1px;
+      animation: slideDownTitle 0.8s ease-out;
+    }
+
+    @keyframes slideDownTitle {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Subtítulo */
+    .hero-subtitle {
+      font-size: 1.5rem;
+      color: #ffffff;
+      max-width: 700px;
+      line-height: 1.4;
+      margin-bottom: 50px;
+      font-weight: 400;
+      animation: slideUpSubtitle 0.8s ease-out 0.2s both;
+    }
+
+    @keyframes slideUpSubtitle {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Título Grid */
+    .grid-title {
+      font-size: 1.8rem;
+      color: #4a90e2;
+      font-weight: 700;
+      margin-bottom: 30px;
+      margin-top: 40px;
+      animation: slideUpSubtitle 0.8s ease-out 0.4s both;
+    }
+
+    /* Grid de Demandas */
+    .demands-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto 50px;
+      animation: slideUpSubtitle 0.8s ease-out 0.6s both;
+    }
+
+    .demand-card {
+      background: #f5f7fa;
+      color: #333333;
+      padding: 15px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .demand-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+      border-color: #FFD700;
+    }
+
+    /* CTAs Container */
+    .ctas-container {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+      animation: slideUpSubtitle 0.8s ease-out 0.8s both;
+    }
+
+    .cta-button {
+      padding: 12px 30px;
+      height: 44px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 200px;
+    }
+
+    .cta-consultant {
+      background: #4a90e2;
+      animation: pulsing 2s ease-in-out infinite;
+    }
+
+    .cta-consultant:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(74, 144, 226, 0.4);
+    }
+
+    .cta-partner {
+      background: #FFD700;
+      color: #0F172A;
+      box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+    }
+
+    .cta-partner:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5);
+    }
+
+    @keyframes pulsing {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(74, 144, 226, 0.7);
+      }
+      50% {
+        box-shadow: 0 0 0 10px rgba(74, 144, 226, 0);
+      }
+    }
+
+    /* Login Button */
+    .login-button {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      padding: 10px 20px;
+      background: #4a90e2;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+    }
+
+    .login-button:hover {
+      background: #357abd;
+      transform: translateY(-2px);
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+      .hero {
+        min-height: auto;
+        padding: 40px 15px;
+      }
+
+      .hero-title {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+      }
+
+      .hero-subtitle {
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+      }
+
+      .grid-title {
+        font-size: 1.4rem;
+        margin-bottom: 20px;
+      }
+
+      .demands-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-bottom: 30px;
+      }
+
+      .ctas-container {
+        flex-direction: column;
+        gap: 15px;
+        margin-bottom: 30px;
+      }
+
+      .cta-button {
+        width: 100%;
+        min-width: unset;
+      }
+
+      .login-button {
+        position: static;
+        width: 100%;
+        margin-bottom: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      .hero-subtitle {
+        font-size: 1rem;
+      }
+
+      .grid-title {
+        font-size: 1.2rem;
+      }
+
+      .demand-card {
+        font-size: 0.9rem;
+        padding: 12px;
+      }
+
+      .cta-button {
+        font-size: 0.9rem;
+        padding: 10px 20px;
+      }
+    }
+
+    /* Prefers Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <button class="login-button" onclick="handleLogin()">Login com Stripe</button>
+
+    <h1 class="hero-title">Synesis</h1>
+
+    <p class="hero-subtitle">
+      IA Business Experts. Sua ferramenta para decisões, insights, análises, transformações e ajustes na sua empresa.
+    </p>
+
+    <h2 class="grid-title">Explorar Demandas</h2>
+
+    <div class="demands-grid">
+      <div class="demand-card" onclick="handleDemandClick(this, 'Pesquisa de mercado')">Pesquisa de mercado</div>
+      <div class="demand-card" onclick="handleDemandClick(this, 'Lançamento de produto')">Lançamento de produto</div>
+      <div class="demand-card" onclick="handleDemandClick(this, 'Análise de viabilidade')">Análise de viabilidade</div>
+      
+      <div class="demand-card" onclick="handleDemandClick(this, 'Projeto de Marketing')">Projeto de Marketing</div>
+      <div class="demand-card" onclick="handleDemandClick(this, 'Transformações internas')">Transformações internas</div>
+      <div class="demand-card" onclick="handleDemandClick(this, 'Ajustes estratégicos')">Ajustes estratégicos</div>
+      
+      <div class="demand-card" onclick="handleDemandClick(this, 'Projeções de competitividade')">Projeções de competitividade</div>
+      <div class="demand-card" onclick="handleDemandClick(this, 'Diagnósticos')">Diagnósticos</div>
+      <div class="demand-card" onclick="handleDemandClick(this, 'Suporte à decisões')">Suporte à decisões</div>
+    </div>
+
+    <div class="ctas-container">
+      <button class="cta-button cta-consultant" onclick="handleCTA('consultant')">
+        Inicie Consultant R$549
+      </button>
+      <button class="cta-button cta-partner" onclick="handleCTA('partner')">
+        Escolha Partner R$1.890
+      </button>
+    </div>
+  </section>
+
+  <script>
+    function handleDemandClick(element, demandName) {
+      // Animação visual
+      element.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        element.style.transform = 'scale(1)';
+      }, 150);
+
+      // Simular ação
+      alert(`Demanda '${demandName}' otimizada para NEXUS. Iniciando briefing adaptativo...`);
+      console.log(`✨ Demanda selecionada: ${demandName}`);
+    }
+
+    function handleCTA(tier) {
+      const tierName = tier === 'consultant' ? 'Consultant R$549' : 'Partner R$1.890';
+      console.log(`🚀 Iniciando checkout para: ${tierName}`);
+      alert(`Redirecionando para checkout Stripe - ${tierName}. (Simulado)`);
+      // Em produção: window.location.href = '/checkout?tier=' + tier;
+    }
+
+    function handleLogin() {
+      console.log('🔐 Login com Stripe iniciado');
+      alert('Redirecionando para autenticação Stripe. (Simulado)');
+      // Em produção: window.location.href = getLoginUrl();
+    }
+
+    // Log de inicialização
+    console.log('✅ Synesis Hero v6.4 carregado com sucesso');
+    console.log('📊 Grid de demandas: 9 opções disponíveis');
+    console.log('💰 Planos: Consultant R$549 | Partner R$1.890');
+  </script>
+</body>
+</html>

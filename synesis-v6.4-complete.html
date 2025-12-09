@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Synesis - IA Business Experts</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0F172A;
+      color: #f5f7fa;
+      line-height: 1.6;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      width: 100%;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0F172A 0%, #1a1f3a 50%, #2d1b4e 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      animation: fadeInHero 0.8s ease-out;
+    }
+
+    @keyframes fadeInHero {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .hero-title {
+      font-size: 4rem;
+      font-weight: 800;
+      color: #FFD700;
+      text-shadow: 0 4px 20px rgba(255, 215, 0, 0.3);
+      margin-bottom: 30px;
+      letter-spacing: -1px;
+      animation: slideDownTitle 0.8s ease-out;
+    }
+
+    @keyframes slideDownTitle {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-subtitle {
+      font-size: 1.5rem;
+      color: #ffffff;
+      max-width: 700px;
+      line-height: 1.4;
+      margin-bottom: 50px;
+      font-weight: 400;
+      animation: slideUpSubtitle 0.8s ease-out 0.2s both;
+    }
+
+    @keyframes slideUpSubtitle {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .grid-title {
+      font-size: 1.8rem;
+      color: #4a90e2;
+      font-weight: 700;
+      margin-bottom: 30px;
+      margin-top: 40px;
+      animation: slideUpSubtitle 0.8s ease-out 0.4s both;
+    }
+
+    .demands-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto 50px;
+      animation: slideUpSubtitle 0.8s ease-out 0.6s both;
+    }
+
+    .demand-card {
+      background: #f5f7fa;
+      color: #333333;
+      padding: 15px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .demand-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+      border-color: #FFD700;
+    }
+
+    .ctas-container {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+      animation: slideUpSubtitle 0.8s ease-out 0.8s both;
+    }
+
+    .cta-button {
+      padding: 12px 30px;
+      height: 44px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 200px;
+    }
+
+    .cta-consultant {
+      background: #4a90e2;
+      animation: pulsing 2s ease-in-out infinite;
+    }
+
+    .cta-consultant:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(74, 144, 226, 0.4);
+    }
+
+    .cta-partner {
+      background: #FFD700;
+      color: #0F172A;
+      box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+    }
+
+    .cta-partner:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5);
+    }
+
+    @keyframes pulsing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(74, 144, 226, 0.7); }
+      50% { box-shadow: 0 0 0 10px rgba(74, 144, 226, 0); }
+    }
+
+    .login-button {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      padding: 10px 20px;
+      background: #4a90e2;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+    }
+
+    .login-button:hover {
+      background: #357abd;
+      transform: translateY(-2px);
+    }
+
+    /* ===== GALERIA CARROSSEL ===== */
+    .gallery-section {
+      width: 100%;
+      padding: 60px 20px;
+      background: #0F172A;
+      text-align: center;
+    }
+
+    .gallery-title {
+      font-size: 2.5rem;
+      color: #4a90e2;
+      margin-bottom: 40px;
+      font-weight: 700;
+    }
+
+    .carousel-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .carousel-button {
+      background: #4a90e2;
+      color: white;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+    }
+
+    .carousel-button:hover {
+      background: #357abd;
+      transform: scale(1.1);
+    }
+
+    .carousel-slides {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      flex: 1;
+      padding: 20px 0;
+    }
+
+    .carousel-slide {
+      flex: 0 0 250px;
+      background: #1a1f3a;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      border: 2px solid #FFD700;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .carousel-slide:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+    }
+
+    .carousel-slide-icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .carousel-slide-name {
+      font-weight: 700;
+      color: #FFD700;
+      margin-bottom: 5px;
+    }
+
+    .carousel-slide-desc {
+      font-size: 0.9rem;
+      color: #f5f7fa;
+    }
+
+    /* ===== TIERS SECTION ===== */
+    .tiers-section {
+      width: 100%;
+      padding: 60px 20px;
+      background: #f5f7fa;
+    }
+
+    .tiers-title {
+      font-size: 2.5rem;
+      color: #0F172A;
+      text-align: center;
+      margin-bottom: 40px;
+      font-weight: 700;
+    }
+
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .tier-card {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .tier-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .tier-card.consultant {
+      border-top: 4px solid #FFA500;
+    }
+
+    .tier-card.partner {
+      border-top: 4px solid #FFD700;
+    }
+
+    .badge-popular {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: #FFD700;
+      color: #0F172A;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .tier-name {
+      font-size: 1.5rem;
+      color: #0F172A;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .tier-price {
+      font-size: 2rem;
+      color: #4a90e2;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .tier-description {
+      color: #666;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+
+    .tier-features {
+      list-style: none;
+      margin-bottom: 20px;
+    }
+
+    .tier-features li {
+      padding: 8px 0;
+      color: #333;
+      border-bottom: 1px solid #eee;
+    }
+
+    .tier-features li:last-child {
+      border-bottom: none;
+    }
+
+    .tier-button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: white;
+    }
+
+    .tier-button.consultant {
+      background: #FFA500;
+    }
+
+    .tier-button.consultant:hover {
+      background: #FF8C00;
+      transform: scale(1.02);
+    }
+
+    .tier-button.partner {
+      background: #FFD700;
+      color: #0F172A;
+    }
+
+    .tier-button.partner:hover {
+      background: #FFC700;
+      transform: scale(1.02);
+    }
+
+    /* ===== FAQ SECTION ===== */
+    .faq-section {
+      width: 100%;
+      padding: 60px 20px;
+      background: #0F172A;
+    }
+
+    .faq-title {
+      font-size: 2.5rem;
+      color: #4a90e2;
+      text-align: center;
+      margin-bottom: 40px;
+      font-weight: 700;
+    }
+
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: #1a1f3a;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #FFD700;
+    }
+
+    .faq-question {
+      width: 100%;
+      padding: 20px;
+      background: #1a1f3a;
+      color: white;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+
+    .faq-question:hover {
+      background: #2d1b4e;
+    }
+
+    .faq-icon {
+      display: inline-block;
+      transition: transform 0.3s ease;
+      font-size: 1.2rem;
+    }
+
+    .faq-question.active .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      padding: 0 20px;
+      color: #f5f7fa;
+      background: #0F172A;
+    }
+
+    .faq-answer.active {
+      max-height: 500px;
+      padding: 20px;
+    }
+
+    /* ===== BRIEFING SECTION ===== */
+    .briefing-section {
+      width: 100%;
+      padding: 60px 20px;
+      background: #f5f7fa;
+    }
+
+    .briefing-title {
+      font-size: 2.5rem;
+      color: #4a90e2;
+      text-align: center;
+      margin-bottom: 40px;
+      font-weight: 700;
+    }
+
+    .briefing-form {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 8px;
+      color: #0F172A;
+      font-weight: 600;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #4a90e2;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #FFD700;
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+    }
+
+    .form-button {
+      width: 100%;
+      padding: 12px;
+      background: #4a90e2;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+    }
+
+    .form-button:hover {
+      background: #357abd;
+      transform: scale(1.02);
+    }
+
+    /* ===== DASHBOARD SECTION ===== */
+    .dashboard-section {
+      width: 100%;
+      padding: 60px 20px;
+      background: #0F172A;
+    }
+
+    .dashboard-title {
+      font-size: 2.5rem;
+      color: #4a90e2;
+      text-align: center;
+      margin-bottom: 40px;
+      font-weight: 700;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .dashboard-card {
+      background: #1a1f3a;
+      padding: 20px;
+      border-radius: 10px;
+      border-left: 4px solid #FFD700;
+      transition: all 0.3s ease;
+    }
+
+    .dashboard-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(255, 215, 0, 0.2);
+    }
+
+    .dashboard-card-icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .dashboard-card-title {
+      color: #FFD700;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .dashboard-card-content {
+      color: #f5f7fa;
+      font-size: 0.95rem;
+    }
+
+    /* ===== RESPONSIVIDADE ===== */
+    @media (max-width: 768px) {
+      .hero {
+        min-height: auto;
+        padding: 40px 15px;
+      }
+
+      .hero-title {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+      }
+
+      .hero-subtitle {
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+      }
+
+      .grid-title {
+        font-size: 1.4rem;
+        margin-bottom: 20px;
+      }
+
+      .demands-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-bottom: 30px;
+      }
+
+      .ctas-container {
+        flex-direction: column;
+        gap: 15px;
+        margin-bottom: 30px;
+      }
+
+      .cta-button {
+        width: 100%;
+        min-width: unset;
+      }
+
+      .login-button {
+        position: static;
+        width: 100%;
+        margin-bottom: 20px;
+      }
+
+      .gallery-title,
+      .tiers-title,
+      .faq-title,
+      .briefing-title,
+      .dashboard-title {
+        font-size: 1.8rem;
+      }
+
+      .carousel-slides {
+        flex-wrap: wrap;
+      }
+
+      .carousel-slide {
+        flex: 0 0 calc(50% - 10px);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      .hero-subtitle {
+        font-size: 1rem;
+      }
+
+      .grid-title {
+        font-size: 1.2rem;
+      }
+
+      .demand-card {
+        font-size: 0.9rem;
+        padding: 12px;
+      }
+
+      .cta-button {
+        font-size: 0.9rem;
+        padding: 10px 20px;
+      }
+
+      .carousel-slide {
+        flex: 0 0 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <button class="login-button" onclick="handleLogin()" data-event="login">Login com Stripe</button>
+
+    <h1 class="hero-title">Synesis</h1>
+
+    <p class="hero-subtitle">
+      IA Business Experts. Sua ferramenta para decisões, insights, análises, transformações e ajustes na sua empresa.
+    </p>
+
+    <h2 class="grid-title">Explorar Demandas</h2>
+
+    <div class="demands-grid">
+      <div class="demand-card" onclick="handleDemandClick(this, 'Pesquisa de mercado')" data-event="demand_click">Pesquisa de mercado</div>
+      <div class="demand-card" onclick="handleDemandClick(this, 'Lançamento de produto')" data-event="demand_click">Lançamento de produto</div>
+      <div class="demand-card" onclick="handleDemandClick(this, 'Análise de viabilidade')" data-event="demand_click">Análise de viabilidade</div>
+      
+      <div class="demand-card" onclick="handleDemandClick(this, 'Projeto de Marketing')" data-event="demand_click">Projeto de Marketing</div>
+      <div class="demand-card" onclick="handleDemandClick(this, 'Transformações internas')" data-event="demand_click">Transformações internas</div>
+      <div class="demand-card" onclick="handleDemandClick(this, 'Ajustes estratégicos')" data-event="demand_click">Ajustes estratégicos</div>
+      
+      <div class="demand-card" onclick="handleDemandClick(this, 'Projeções de competitividade')" data-event="demand_click">Projeções de competitividade</div>
+      <div class="demand-card" onclick="handleDemandClick(this, 'Diagnósticos')" data-event="demand_click">Diagnósticos</div>
+      <div class="demand-card" onclick="handleDemandClick(this, 'Suporte à decisões')" data-event="demand_click">Suporte à decisões</div>
+    </div>
+
+    <div class="ctas-container">
+      <button class="cta-button cta-consultant" onclick="handleCTA('consultant')" data-event="cta_consultant">
+        Inicie Consultant R$549
+      </button>
+      <button class="cta-button cta-partner" onclick="handleCTA('partner')" data-event="cta_partner">
+        Escolha Partner R$1.890
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== GALERIA ===== -->
+  <section class="gallery-section" id="gallery">
+    <h2 class="gallery-title">Conheça Nossos 8 Experts IA</h2>
+    <div class="carousel-container">
+      <button class="carousel-button" onclick="scrollCarousel(-1)">←</button>
+      <div class="carousel-slides" id="carouselSlides">
+        <div class="carousel-slide" data-event="expert_view">
+          <div class="carousel-slide-icon">🔍</div>
+          <div class="carousel-slide-name">IAR</div>
+          <div class="carousel-slide-desc">Intelligent Analysis & Research</div>
+        </div>
+        <div class="carousel-slide" data-event="expert_view">
+          <div class="carousel-slide-icon">⚙️</div>
+          <div class="carousel-slide-name">EED</div>
+          <div class="carousel-slide-desc">Entrepreneurial Exploration & Design</div>
+        </div>
+        <div class="carousel-slide" data-event="expert_view">
+          <div class="carousel-slide-icon">💰</div>
+          <div class="carousel-slide-name">CFO</div>
+          <div class="carousel-slide-desc">Chief Financial Officer</div>
+        </div>
+        <div class="carousel-slide" data-event="expert_view">
+          <div class="carousel-slide-icon">📢</div>
+          <div class="carousel-slide-name">MKTG</div>
+          <div class="carousel-slide-desc">Marketing Strategy</div>
+        </div>
+        <div class="carousel-slide" data-event="expert_view">
+          <div class="carousel-slide-icon">📈</div>
+          <div class="carousel-slide-name">TEND</div>
+          <div class="carousel-slide-desc">Trend Analysis</div>
+        </div>
+        <div class="carousel-slide" data-event="expert_view">
+          <div class="carousel-slide-icon">🛠️</div>
+          <div class="carousel-slide-name">COO</div>
+          <div class="carousel-slide-desc">Chief Operating Officer</div>
+        </div>
+        <div class="carousel-slide" data-event="expert_view">
+          <div class="carousel-slide-icon">📊</div>
+          <div class="carousel-slide-name">MONITOR</div>
+          <div class="carousel-slide-desc">Performance Monitor</div>
+        </div>
+        <div class="carousel-slide" data-event="expert_view">
+          <div class="carousel-slide-icon">🧠</div>
+          <div class="carousel-slide-name">NEXUS</div>
+          <div class="carousel-slide-desc">Neural Executive System</div>
+        </div>
+      </div>
+      <button class="carousel-button" onclick="scrollCarousel(1)">→</button>
+    </div>
+  </section>
+
+  <!-- ===== TIERS ===== -->
+  <section class="tiers-section" id="tiers">
+    <h2 class="tiers-title">Escolha Seu Plano</h2>
+    <div class="tiers-grid">
+      <div class="tier-card consultant">
+        <h3 class="tier-name">Consultant</h3>
+        <div class="tier-price">R$549</div>
+        <p class="tier-description">Validação Rápida e Objetiva</p>
+        <ul class="tier-features">
+          <li>✓ 3 análises completas</li>
+          <li>✓ NEXUS Score</li>
+          <li>✓ Resumos teasers</li>
+          <li>✓ Upsell R$50</li>
+        </ul>
+        <button class="tier-button consultant" onclick="handleCTA('consultant')" data-event="tier_consultant">Escolher Consultant</button>
+      </div>
+
+      <div class="tier-card partner">
+        <div class="badge-popular">Mais Popular</div>
+        <h3 class="tier-name">Partner</h3>
+        <div class="tier-price">R$1.890</div>
+        <p class="tier-description">Análise Completa Integrada</p>
+        <ul class="tier-features">
+          <li>✓ 8 análises completas</li>
+          <li>✓ Plano estratégico</li>
+          <li>✓ Roadmap 90 dias</li>
+          <li>✓ Relatório consolidado</li>
+        </ul>
+        <button class="tier-button partner" onclick="handleCTA('partner')" data-event="tier_partner">Escolher Partner</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="faq-section" id="faq">
+    <h2 class="faq-title">Perguntas Frequentes</h2>
+    <div class="faq-container">
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)" data-event="faq_toggle">
+          <span>Qual diferença entre Consultant e Partner?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Consultant (R$549) inclui 3 experts selecionados + NEXUS Score. Partner (R$1.890) inclui todos 8 experts + plano estratégico + roadmap 90 dias + relatório consolidado.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)" data-event="faq_toggle">
+          <span>Como funciona o upsell de experts?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>No plano Consultant, você recebe resumos dos outros 5 experts. Pode adicionar qualquer expert completo por R$50 cada no dashboard.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)" data-event="faq_toggle">
+          <span>O que é o relatório estratégico?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Documento consolidado com análises de todos os experts, recomendações integradas, riscos/oportunidades e plano de ação. Exportável em PDF, CSV ou Texto.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)" data-event="faq_toggle">
+          <span>Como é a qualidade do briefing?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Jornada adaptativa em 3 passos: seleção de demanda → perguntas dinâmicas → texto livre + IA qualificação. Quanto melhor o input, melhor a análise.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)" data-event="faq_toggle">
+          <span>Synesis é seguro?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Sim! Usamos Stripe para pagamentos (PCI-DSS compliant) e APIs seguras para processamento. Seus dados são criptografados e privados.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)" data-event="faq_toggle">
+          <span>Posso usar para meu caso específico?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Sim! Synesis funciona para: análise mercado, plano negócios, inovação, transformações, marketing, diagnósticos, decisões estratégicas e muito mais.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BRIEFING ===== -->
+  <section class="briefing-section" id="briefing">
+    <h2 class="briefing-title">Defina Sua Demanda</h2>
+    <form class="briefing-form" onsubmit="handleBriefingSubmit(event)">
+      <div class="form-group">
+        <label class="form-label">Sua Demanda</label>
+        <input type="text" class="form-input" placeholder="Ex: Análise de mercado para novo produto" required data-event="briefing_input">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Detalhes</label>
+        <textarea class="form-input" style="min-height: 150px; resize: vertical;" placeholder="Descreva sua demanda em detalhes..." required data-event="briefing_textarea"></textarea>
+      </div>
+      <button type="submit" class="form-button" data-event="briefing_submit">Enviar para NEXUS</button>
+    </form>
+  </section>
+
+  <!-- ===== DASHBOARD ===== -->
+  <section class="dashboard-section" id="dashboard">
+    <h2 class="dashboard-title">Seu Dashboard</h2>
+    <div class="dashboard-grid">
+      <div class="dashboard-card" data-event="dashboard_card">
+        <div class="dashboard-card-icon">🔍</div>
+        <div class="dashboard-card-title">IAR - Análise</div>
+        <div class="dashboard-card-content">Análise de mercado 360° com TAM/SAM/SOM</div>
+      </div>
+      <div class="dashboard-card" data-event="dashboard_card">
+        <div class="dashboard-card-icon">⚙️</div>
+        <div class="dashboard-card-title">EED - Estratégia</div>
+        <div class="dashboard-card-content">Roadmaps alternativos e validação de ideias</div>
+      </div>
+      <div class="dashboard-card" data-event="dashboard_card">
+        <div class="dashboard-card-icon">💰</div>
+        <div class="dashboard-card-title">CFO - Financeiro</div>
+        <div class="dashboard-card-content">Viabilidade financeira e ROI</div>
+      </div>
+      <div class="dashboard-card" data-event="dashboard_card">
+        <div class="dashboard-card-icon">📢</div>
+        <div class="dashboard-card-title">MKTG - Marketing</div>
+        <div class="dashboard-card-content">Estratégia go-to-market e canais</div>
+      </div>
+      <div class="dashboard-card" data-event="dashboard_card">
+        <div class="dashboard-card-icon">📈</div>
+        <div class="dashboard-card-title">TEND - Tendências</div>
+        <div class="dashboard-card-content">Análise de tendências e timing</div>
+      </div>
+      <div class="dashboard-card" data-event="dashboard_card">
+        <div class="dashboard-card-icon">🛠️</div>
+        <div class="dashboard-card-title">COO - Operações</div>
+        <div class="dashboard-card-content">Plano de execução 90 dias</div>
+      </div>
+      <div class="dashboard-card" data-event="dashboard_card">
+        <div class="dashboard-card-icon">📊</div>
+        <div class="dashboard-card-title">MONITOR - KPIs</div>
+        <div class="dashboard-card-content">Sistema de métricas e dashboards</div>
+      </div>
+      <div class="dashboard-card" data-event="dashboard_card">
+        <div class="dashboard-card-icon">🧠</div>
+        <div class="dashboard-card-title">NEXUS - Score</div>
+        <div class="dashboard-card-content">Orquestração inteligente 0-100</div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // ===== ANALYTICS TRACKING =====
+    function trackEvent(eventName, eventData = {}) {
+      const timestamp = new Date().toISOString();
+      const eventLog = {
+        event: eventName,
+        timestamp,
+        userAgent: navigator.userAgent,
+        url: window.location.href,
+        ...eventData
+      };
+      console.log(`📊 [Analytics] ${eventName}`, eventLog);
+      // Em produção: enviar para servidor analytics
+      localStorage.setItem(`event_${timestamp}`, JSON.stringify(eventLog));
+    }
+
+    // ===== HERO HANDLERS =====
+    function handleDemandClick(element, demandName) {
+      element.style.transform = 'scale(0.95)';
+      setTimeout(() => { element.style.transform = 'scale(1)'; }, 150);
+      trackEvent('demand_selected', { demand: demandName });
+      alert(`Demanda '${demandName}' otimizada para NEXUS. Iniciando briefing...`);
+      document.getElementById('briefing').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function handleCTA(tier) {
+      const tierName = tier === 'consultant' ? 'Consultant R$549' : 'Partner R$1.890';
+      trackEvent('cta_clicked', { tier: tierName });
+      alert(`Redirecionando para checkout - ${tierName}. (Simulado)`);
+    }
+
+    function handleLogin() {
+      trackEvent('login_initiated');
+      alert('Redirecionando para autenticação Stripe. (Simulado)');
+    }
+
+    // ===== CAROUSEL =====
+    function scrollCarousel(direction) {
+      const carousel = document.getElementById('carouselSlides');
+      const scrollAmount = 300;
+      carousel.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+      trackEvent('carousel_scrolled', { direction });
+    }
+
+    // ===== FAQ =====
+    function toggleFAQ(button) {
+      button.classList.toggle('active');
+      button.nextElementSibling.classList.toggle('active');
+      trackEvent('faq_toggled', { question: button.textContent.trim() });
+    }
+
+    // ===== BRIEFING =====
+    function handleBriefingSubmit(event) {
+      event.preventDefault();
+      const formData = new FormData(event.target);
+      trackEvent('briefing_submitted', { 
+        demand: event.target.querySelector('input').value 
+      });
+      alert('Briefing enviado para processamento! (Simulado)');
+      event.target.reset();
+    }
+
+    // ===== PAGE LOAD =====
+    window.addEventListener('load', () => {
+      trackEvent('page_loaded', { 
+        title: document.title,
+        sections: ['hero', 'gallery', 'tiers', 'faq', 'briefing', 'dashboard']
+      });
+      console.log('✅ Synesis v6.4 Completo carregado com sucesso');
+    });
+
+    // ===== SCROLL TRACKING =====
+    window.addEventListener('scroll', () => {
+      const scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+      if (scrollPercent % 25 === 0) {
+        trackEvent('page_scrolled', { scrollPercent: Math.round(scrollPercent) });
+      }
+    });
+  </script>
+</body>
+</html>

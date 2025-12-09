@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Synesis - A/B Testing Variants</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0F172A;
+      color: #f5f7fa;
+      line-height: 1.6;
+    }
+
+    .variant-selector {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: #1a1f3a;
+      padding: 20px;
+      border-radius: 10px;
+      border: 2px solid #FFD700;
+      z-index: 1000;
+      max-width: 300px;
+    }
+
+    .variant-selector h3 {
+      color: #FFD700;
+      margin-bottom: 15px;
+      font-size: 1rem;
+    }
+
+    .variant-button {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      background: #4a90e2;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+    }
+
+    .variant-button:hover {
+      background: #357abd;
+      transform: scale(1.02);
+    }
+
+    .variant-button.active {
+      background: #FFD700;
+      color: #0F172A;
+    }
+
+    .variant-info {
+      margin-top: 15px;
+      padding: 10px;
+      background: #0F172A;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: #f5f7fa;
+    }
+
+    /* ===== VARIANT A (Original) ===== */
+    .variant-a {
+      display: none;
+    }
+
+    .variant-a.active {
+      display: block;
+    }
+
+    .variant-a .hero {
+      width: 100%;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0F172A 0%, #1a1f3a 50%, #2d1b4e 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .variant-a .hero-title {
+      font-size: 4rem;
+      font-weight: 800;
+      color: #FFD700;
+      text-shadow: 0 4px 20px rgba(255, 215, 0, 0.3);
+      margin-bottom: 30px;
+    }
+
+    .variant-a .hero-subtitle {
+      font-size: 1.5rem;
+      color: #ffffff;
+      max-width: 700px;
+      line-height: 1.4;
+      margin-bottom: 50px;
+    }
+
+    /* ===== VARIANT B (Minimalist) ===== */
+    .variant-b {
+      display: none;
+    }
+
+    .variant-b.active {
+      display: block;
+    }
+
+    .variant-b .hero {
+      width: 100%;
+      min-height: 100vh;
+      background: #0F172A;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .variant-b .hero-title {
+      font-size: 5rem;
+      font-weight: 900;
+      color: #FFD700;
+      text-shadow: none;
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+    }
+
+    .variant-b .hero-subtitle {
+      font-size: 1.2rem;
+      color: #4a90e2;
+      max-width: 600px;
+      line-height: 1.6;
+      margin-bottom: 60px;
+      font-weight: 600;
+    }
+
+    /* ===== VARIANT C (Bold) ===== */
+    .variant-c {
+      display: none;
+    }
+
+    .variant-c.active {
+      display: block;
+    }
+
+    .variant-c .hero {
+      width: 100%;
+      min-height: 100vh;
+      background: linear-gradient(45deg, #FFD700 0%, #FFA500 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .variant-c .hero-title {
+      font-size: 4.5rem;
+      font-weight: 900;
+      color: #0F172A;
+      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      margin-bottom: 30px;
+    }
+
+    .variant-c .hero-subtitle {
+      font-size: 1.5rem;
+      color: #0F172A;
+      max-width: 700px;
+      line-height: 1.4;
+      margin-bottom: 50px;
+      font-weight: 600;
+    }
+
+    /* ===== COMMON STYLES ===== */
+    .hero-content {
+      width: 100%;
+      max-width: 900px;
+    }
+
+    .ctas-container {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .cta-button {
+      padding: 12px 30px;
+      height: 44px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 200px;
+    }
+
+    .variant-a .cta-consultant {
+      background: #4a90e2;
+      color: white;
+    }
+
+    .variant-a .cta-partner {
+      background: #FFD700;
+      color: #0F172A;
+    }
+
+    .variant-b .cta-consultant {
+      background: #FFD700;
+      color: #0F172A;
+    }
+
+    .variant-b .cta-partner {
+      background: #4a90e2;
+      color: white;
+    }
+
+    .variant-c .cta-consultant {
+      background: #0F172A;
+      color: #FFD700;
+    }
+
+    .variant-c .cta-partner {
+      background: #0F172A;
+      color: white;
+      border: 2px solid white;
+    }
+
+    .cta-button:hover {
+      transform: scale(1.05);
+    }
+
+    .metrics {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1a1f3a;
+      padding: 15px;
+      border-radius: 10px;
+      border: 2px solid #4a90e2;
+      font-size: 0.85rem;
+      max-width: 250px;
+      z-index: 999;
+    }
+
+    .metrics h4 {
+      color: #4a90e2;
+      margin-bottom: 10px;
+    }
+
+    .metric-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px solid #333;
+    }
+
+    .metric-item:last-child {
+      border-bottom: none;
+    }
+
+    @media (max-width: 768px) {
+      .variant-selector {
+        position: static;
+        margin-bottom: 20px;
+        max-width: 100%;
+      }
+
+      .metrics {
+        position: static;
+        margin-top: 20px;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 40px 15px;
+      }
+
+      .variant-a .hero-title,
+      .variant-b .hero-title,
+      .variant-c .hero-title {
+        font-size: 2.5rem;
+      }
+
+      .variant-a .hero-subtitle,
+      .variant-b .hero-subtitle,
+      .variant-c .hero-subtitle {
+        font-size: 1.2rem;
+      }
+
+      .ctas-container {
+        flex-direction: column;
+      }
+
+      .cta-button {
+        width: 100%;
+        min-width: unset;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="variant-selector">
+    <h3>🧪 A/B Testing</h3>
+    <button class="variant-button active" onclick="switchVariant('a')">Variant A (Original)</button>
+    <button class="variant-button" onclick="switchVariant('b')">Variant B (Minimalist)</button>
+    <button class="variant-button" onclick="switchVariant('c')">Variant C (Bold)</button>
+    <div class="variant-info">
+      <strong>Ativo:</strong> <span id="activeVariant">A</span><br>
+      <strong>Cliques:</strong> <span id="clickCount">0</span><br>
+      <strong>Tempo:</strong> <span id="timeSpent">0s</span>
+    </div>
+  </div>
+
+  <!-- VARIANT A -->
+  <div class="variant-a active">
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">Synesis</h1>
+        <p class="hero-subtitle">
+          IA Business Experts. Sua ferramenta para decisões, insights, análises, transformações e ajustes na sua empresa.
+        </p>
+        <div class="ctas-container">
+          <button class="cta-button cta-consultant" onclick="trackClick('a', 'consultant')">
+            Inicie Consultant R$549
+          </button>
+          <button class="cta-button cta-partner" onclick="trackClick('a', 'partner')">
+            Escolha Partner R$1.890
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- VARIANT B -->
+  <div class="variant-b">
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">SYNESIS</h1>
+        <p class="hero-subtitle">
+          Sua ferramenta inteligente para decisões estratégicas, insights profundos e análises de negócio.
+        </p>
+        <div class="ctas-container">
+          <button class="cta-button cta-consultant" onclick="trackClick('b', 'consultant')">
+            Consultant R$549
+          </button>
+          <button class="cta-button cta-partner" onclick="trackClick('b', 'partner')">
+            Partner R$1.890
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- VARIANT C -->
+  <div class="variant-c">
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">Synesis</h1>
+        <p class="hero-subtitle">
+          8 Experts IA. 1 Solução. Decisões Melhores. Transforme sua empresa com análises estratégicas inteligentes.
+        </p>
+        <div class="ctas-container">
+          <button class="cta-button cta-consultant" onclick="trackClick('c', 'consultant')">
+            Inicie Agora - R$549
+          </button>
+          <button class="cta-button cta-partner" onclick="trackClick('c', 'partner')">
+            Plano Completo - R$1.890
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="metrics">
+    <h4>📊 Métricas</h4>
+    <div class="metric-item">
+      <span>Variant A:</span>
+      <span id="metricA">0</span>
+    </div>
+    <div class="metric-item">
+      <span>Variant B:</span>
+      <span id="metricB">0</span>
+    </div>
+    <div class="metric-item">
+      <span>Variant C:</span>
+      <span id="metricC">0</span>
+    </div>
+  </div>
+
+  <script>
+    let currentVariant = 'a';
+    let variantClicks = { a: 0, b: 0, c: 0 };
+    let startTime = Date.now();
+    let variantStartTime = Date.now();
+
+    function switchVariant(variant) {
+      // Hide all variants
+      document.querySelectorAll('[class^="variant-"]').forEach(el => {
+        el.classList.remove('active');
+      });
+
+      // Show selected variant
+      document.querySelector(`.variant-${variant}`).classList.add('active');
+
+      // Update buttons
+      document.querySelectorAll('.variant-button').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+
+      currentVariant = variant;
+      variantStartTime = Date.now();
+
+      document.getElementById('activeVariant').textContent = variant.toUpperCase();
+      trackEvent('variant_switched', { from: currentVariant, to: variant });
+      console.log(`🔄 Variant switched to: ${variant.toUpperCase()}`);
+    }
+
+    function trackClick(variant, cta) {
+      variantClicks[variant]++;
+      document.getElementById(`metric${variant.toUpperCase()}`).textContent = variantClicks[variant];
+      document.getElementById('clickCount').textContent = Object.values(variantClicks).reduce((a, b) => a + b, 0);
+
+      trackEvent('cta_clicked', {
+        variant,
+        cta,
+        timestamp: new Date().toISOString()
+      });
+
+      console.log(`✅ Click tracked - Variant ${variant.toUpperCase()}: ${cta}`);
+    }
+
+    function trackEvent(eventName, data) {
+      const event = {
+        event: eventName,
+        ...data,
+        timestamp: new Date().toISOString()
+      };
+      console.log(`📊 [A/B Test]`, event);
+      localStorage.setItem(`ab_test_${Date.now()}`, JSON.stringify(event));
+    }
+
+    // Update time spent
+    setInterval(() => {
+      const elapsed = Math.floor((Date.now() - startTime) / 1000);
+      document.getElementById('timeSpent').textContent = elapsed + 's';
+    }, 1000);
+
+    window.addEventListener('load', () => {
+      trackEvent('ab_test_loaded', {
+        variants: ['A (Original)', 'B (Minimalist)', 'C (Bold)'],
+        purpose: 'Testar diferentes layouts e copy para conversão'
+      });
+      console.log('✅ A/B Testing loaded');
+    });
+
+    window.addEventListener('beforeunload', () => {
+      const timeSpent = Math.floor((Date.now() - startTime) / 1000);
+      trackEvent('session_ended', {
+        variant: currentVariant,
+        totalClicks: Object.values(variantClicks).reduce((a, b) => a + b, 0),
+        timeSpent
+      });
+    });
+  </script>
+</body>
+</html>

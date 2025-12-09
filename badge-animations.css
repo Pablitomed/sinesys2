@@ -1,0 +1,166 @@
+/**
+ * Orion_Oportunizze v6.2 - Badge "Mais Popular" + Animações Cards
+ * Tamanho: ~2 KB | Créditos: ~30
+ */
+
+/* ============================================================================
+   BADGE "MAIS POPULAR" - Partner Card
+   ============================================================================ */
+
+.badge-popular {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background-color: #FFD700;
+  color: white;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.badge-popular:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 16px rgba(255, 215, 0, 0.5);
+}
+
+/* ============================================================================
+   ANIMAÇÕES FADE-IN + SLIDE-UP CARDS PLANOS
+   ============================================================================ */
+
+/* Classe para cards com animação */
+.card-animate {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInSlideUp 0.6s ease forwards;
+}
+
+/* Stagger animation para múltiplos cards */
+.card-animate:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.card-animate:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.card-animate:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.card-animate:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+/* Keyframe animation */
+@keyframes fadeInSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================================
+   INTERSECTION OBSERVER - Animação ao scroll (opcional)
+   ============================================================================ */
+
+/* Cards aparecem ao entrar no viewport */
+.card-scroll-animate {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.card-scroll-animate.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================================================
+   INTEGRAÇÃO COM CARDS TIERS EXISTENTES
+   ============================================================================ */
+
+/* Aplicar animação ao card Consultant */
+.tier-card.consultant {
+  position: relative;
+}
+
+.tier-card.consultant.card-animate {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInSlideUp 0.6s ease forwards;
+  animation-delay: 0.1s;
+}
+
+/* Aplicar animação ao card Partner */
+.tier-card.partner {
+  position: relative;
+}
+
+.tier-card.partner.card-animate {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInSlideUp 0.6s ease forwards;
+  animation-delay: 0.2s;
+}
+
+/* ============================================================================
+   SUPORTE PARA CARDS GENÉRICOS
+   ============================================================================ */
+
+/* Se usar classes diferentes, adaptar seletores */
+.plan-card {
+  position: relative;
+}
+
+.plan-card.animate-in {
+  animation: fadeInSlideUp 0.6s ease forwards;
+}
+
+/* ============================================================================
+   MEDIA QUERIES - Desabilitar animações em dispositivos lentos
+   ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .card-animate,
+  .card-scroll-animate,
+  .badge-popular {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* Mobile: animações mais rápidas */
+@media (max-width: 768px) {
+  @keyframes fadeInSlideUp {
+    from {
+      opacity: 0;
+      transform: translateY(15px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .card-animate {
+    animation-duration: 0.4s;
+  }
+
+  .badge-popular {
+    top: 15px;
+    right: 15px;
+    padding: 4px 10px;
+    font-size: 0.7rem;
+  }
+}
